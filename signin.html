@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Sign In | Classroom Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(120deg, #f4fafd 0%, #ddeffd 70%, #cbe6fa 100%);
+}
+.wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 98vh;
+    padding: 40px 8px;
+}
+.signup-card {
+    display: flex;
+    background: rgba(255,255,255,0.95);
+    border-radius: 42px;
+    box-shadow: 0 12px 50px rgba(103,146,239,0.11), 0 2px 14px rgba(78,134,208,0.13);
+    overflow: hidden;
+    max-width: 1120px;
+    width: 100%;
+    min-height: 700px;
+    border: 1.7px solid #cce4fa;
+    backdrop-filter: blur(8px);
+}
+.left-panel {
+    background: linear-gradient(135deg, #e8f0fe 0%, #d7eafd 100%);
+    color: #3566a8;
+    flex: 0 0 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 85px 44px;
+}
+.left-panel h2 {
+    font-size: 2.35rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-align: center;
+    color: #3566a8;
+}
+.left-panel p {
+    font-size: 1.08rem;
+    margin-bottom: 35px;
+    text-align: center;
+    font-weight: 400;
+    opacity: 0.96;
+    line-height: 1.52;
+    color: #4c678f;
+}
+.avatar {
+    width: 166px;
+    height: 166px;
+    border-radius: 50%;
+    margin-bottom: 28px;
+    background: #f4fafd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 6px 24px #c3e2fa29;
+    border: 2px solid #e0edfa;
+}
+.avatar img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #fff;
+}
+.right-panel {
+    flex: 1 1 0;
+    padding: 97px 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(246,251,255,0.88);
+    align-items: center;
+    min-width: 370px;
+}
+.form-title {
+    font-size: 2.12rem;
+    color: #397fd7;
+    font-weight: 700;
+    margin-bottom: 38px;
+    text-align: left;
+    letter-spacing: 0.7px;
+    width: 100%;
+    max-width: 470px;
+}
+.signup-form {
+    width: 100%;
+    max-width: 470px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.form-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 23px;
+}
+.signup-form label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #397fd7;
+    margin-bottom: 8px;
+    text-align: left;
+}
+.signup-form input, .signup-form select {
+    padding: 15px 18px;
+    border: 1.6px solid #d6e7fa;
+    border-radius: 12px;
+    font-size: 1.09rem;
+    background: #fff;
+    font-family: inherit;
+    font-weight: 500;
+    transition: border .16s, box-shadow .14s;
+    box-shadow: 0 1px 8px #ceebfa1c;
+}
+.signup-form input:focus, .signup-form select:focus {
+    border-color: #397fd7;
+    box-shadow: 0 0 8px #b2dafc;
+    outline: none;
+}
+button {
+    margin-top: 23px;
+    width: 100%;
+    background: linear-gradient(93deg,#6c9ae8 0%, #397fd7 95%);
+    border: none;
+    padding: 18px 0;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 1.29rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 16px #6c9ae824;
+    transition: background .19s;
+    text-align: center;
+}
+button:hover {
+    background: linear-gradient(90deg,#397fd7 0%, #6c9ae8 100%);
+}
+.success-msg {
+    color: #16a34a;
+    margin-top: 14px;
+    background: #e2fbe2;
+    padding: 10px 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    border-radius: 8px;
+    display: none;
+    text-align: center;
+    width: 100%;
+}
+@media (max-width: 1200px) {
+    .signup-card { max-width: 99vw;}
+    .left-panel { padding: 62px 14px;}
+    .right-panel { padding: 56px 13px;}
+    .avatar { width: 120px; height: 120px;}
+    .avatar img { width: 100px; height: 100px;}
+    .form-title, .signup-form { max-width: 99vw;}
+}
+@media (max-width: 700px) {
+    .signup-card { flex-direction: column; min-height: unset;}
+    .left-panel, .right-panel {padding: 38px 7px;}
+    .right-panel { align-items: center;}
+    .form-title, .signup-form { max-width: 99vw;}
+    .avatar { width: 80px; height: 80px;}
+    .avatar img { width: 60px; height: 60px;}
+}
+footer {
+    background: #f4fafd;
+    color: #397fd7;
+    text-align: center;
+    padding: 23px 0 11px 0;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    border-top: 2px solid #b2dafc;
+    font-weight: 600;
+    margin-top: 7px;
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="signup-card">
+        <div class="left-panel">
+            <div class="avatar">
+                <img src="https://www.dexway.com/wp-content/uploads/2021/03/1-scaled.jpg" alt="Student Avatar">
+            </div>
+            <h2>Classroom Portal</h2>
+            <p>Sign up and begin your student journey. Access your classroom and join the learning network.</p>
+        </div>
+        <div class="right-panel">
+            <div class="form-title">Sign In to Classroom</div>
+            <form id="signupForm" class="signup-form">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-row">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit">Sign In</button>
+            </form>
+            <p class="success-msg" id="success-msg">✅ Login Successful!</p>
+        </div>
+    </div>
+</div>
+<footer>
+    © 2025 Student Classroom App — All Rights Reserved
+</footer>
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("success-msg").style.display="block";
+    setTimeout(()=>{ document.getElementById("success-msg").style.display="none"; },2500);
+    this.reset();
+});
+</script>
+</body>
+</html>
